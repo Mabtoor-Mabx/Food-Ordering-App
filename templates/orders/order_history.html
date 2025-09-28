@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Order History{% endblock %}
+
+{% block content %}
+
+<h2> Your Order </h2>
+
+{% if orders %}
+
+<ul class="list-group">
+    {% for order in orders %}
+    
+    <li class="list-group-item">
+        Order #{{order.id}} - {{ order.created_at|date:"M d, Y H:i" }} - ${{ order.total }}
+        
+    </li>
+    
+    {% endfor %}
+</ul>
+
+
+{% else %}
+<p>No Orders Found</p>
+
+
+{% endif %}
+
+{% endblock %}

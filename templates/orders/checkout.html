@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Checkout</h2>
+
+    {% if order %}
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Order #{{ order.id }}</strong>
+                <span class="float-end">Placed on {{ order.created_at|date:"M d, Y H:i" }}</span>
+            </div>
+            <div class="card-body">
+                <h5>Restaurant: {{ order.restaurant.name }}</h5>
+                <p><strong>Address:</strong> {{ order.restaurant.address }}</p>
+
+                <hr>
+                <h5>Items:</h5>
+                <ul class="list-group mb-3">
+                    {% for item in order.order_items.all %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span>
+                                {{ item.food_item.name }}
+                                <small class="text-muted">(x{{ item.quantity }})</small>
+                            </span>
+                            <span>
+                                ${{ item.food_item.price|floatformat:2 }}
+                            </span>
+                        </li>
+                    {% empty %}
+                        <li class="list-group-item">No items in this order.</li>
+                    {% endfor %}
+                </ul>
+
+                <h4 class="text-end">
+                    <h4>Total: ${{ order.total_price }}</h4>
+                </h4>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            No active order found. Please add items to your cart first.
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+        <a href="{% url 'restaurant_list' %}" class="btn btn-primary">Back to Restaurants</a>
+    </div>
+</div>
+{% endblock %}

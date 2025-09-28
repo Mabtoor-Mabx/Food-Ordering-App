@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow-lg p-4">
+    <h2>{{ food.name }}</h2>
+    <p>{{ food.description }}</p>
+    <p><strong>Price:</strong> ${{ food.price }}</p>
+
+  <a href="{% url 'add_to_cart' food.id %}" class="btn btn-primary">
+    Add to Cart
+  </a>
+    
+    <a href="{% url 'food_detail' item.id %}" class="btn btn-primary">
+  View Menu
+</a>
+
+    <a href="{% url 'restaurant_detail' food.restaurant.id %}" class="btn btn-secondary">
+      Back to Menu
+    </a>
+  </div>
+</div>
+{% endblock %}
